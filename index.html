@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy New Year 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 18px;
+      max-width: 360px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #ff4d6d;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🎆 Happy New Year 2026 🎆</h2>
+
+  <input id="friend" placeholder="Friend's Name">
+  <input id="sender" placeholder="Your Name">
+
+  <button onclick="generateWish()">Create Wish 🎉</button>
+
+  <div id="message"></div>
+
+  <button onclick="shareWhatsApp()">Share on WhatsApp 💬</button>
+</div>
+
+<script>
+function generateWish() {
+  let friend = document.getElementById("friend").value || "Friend";
+  let sender = document.getElementById("sender").value || "Me";
+
+  document.getElementById("message").innerHTML =
+    "✨🎉 Happy New Year, <b>" + friend + "</b>!<br><br>" +
+    "May Allah make this new year full of happiness, success, and protection from every difficulty for you.<br>" +
+    "May each day bring joy, peace, and countless blessings into your life. 🌸<br><br>" +
+    "— Best wishes, <b>" + sender + "</b>";
+}
+
+function shareWhatsApp() {
+  let text = document.getElementById("message").innerText;
+  let link = "https://wa.me/?text=" + encodeURIComponent(text);
+  window.open(link);
+}
+</script>
+
+</body>
+    </html>
